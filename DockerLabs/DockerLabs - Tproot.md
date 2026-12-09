@@ -30,8 +30,8 @@ nmap -sCV -p21,80 172.17.0.2 -oN nmap_services**
 -  `21/tcp` - **FTP:** vsftpd 2.3.4  
 - `80/tcp` - **HTTP:** Apache httpd 2.4.58 (Ubuntu)
 
-![[_adjuntos/Pasted image 20260823130535.png]]
-![[_adjuntos/Pasted image 20260823130618.png]]
+![Escaneo Nmap](_adjuntos/Pasted%20image%2020260823130535.png)
+![Servicios Nmap](_adjuntos/Pasted%20image%2020260823130618.png)
 ### Enumeración Web  
 Se realizó una búsqueda de directorios y archivos ocultos en el servidor web mediante `gobuster`:
 ```bash  
