@@ -5,6 +5,7 @@ Repositorio de resoluciones técnicas y documentación de auditorías sobre labo
 ## Máquinas Resueltas
 
 * [Acme](./DockerLabs/DockerLabs%20-%20Acme.md)
+* [Autoescuela](./DockerLabs/DockerLabs%20-%20Autoescuela.md)
 * [Hannah-Coffee](./DockerLabs/DockerLabs%20-%20hannah_coffee.md)
 * [Tproot](./DockerLabs/DockerLabs%20-%20Tproot.md)
 * [Trust](./DockerLabs/DockerLabs%20-%20Trust.md)
