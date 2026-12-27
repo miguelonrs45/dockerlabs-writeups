@@ -9,3 +9,7 @@ Repositorio de resoluciones técnicas y documentación de auditorías sobre labo
 * [Hannah-Coffee](./DockerLabs/DockerLabs%20-%20hannah_coffee.md)
 * [Tproot](./DockerLabs/DockerLabs%20-%20Tproot.md)
 * [Trust](./DockerLabs/DockerLabs%20-%20Trust.md)
+
+## TryHackMe
+
+* [Blue](./TryHackMe/Maquina%20Blue.md)
