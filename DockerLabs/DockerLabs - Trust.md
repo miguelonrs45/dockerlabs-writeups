@@ -19,7 +19,7 @@ nmap -p- --open -sS --min-rate 5000 -n -Pn 172.17.0.2 -oN nmap_ports
 nmap -sCV -p22,80 172.17.0.2 -oN nmap_services  
 ```  
 
-![](DockerLabs/_adjuntos/Pasted%20image%2020260829200555.png)
+![](_adjuntos/Pasted%20image%2020260829200555.png)
 
 **Puertos abiertos detectados:**  
 - `80/tcp` - HTTP (PHP cli server 5.5 or later)  
@@ -30,7 +30,7 @@ Descubrimiento de rutas mediante `ffuf` aplicando un filtro por tamaño (`-fs 10
 ```bash  
 ffuf -u http://172.17.0.2/FUZZ -w /usr/share/wordlists/dirb/common.txt -e .php,.txt,.html -fs 10701
 ```  
-![](DockerLabs/_adjuntos/Pasted%20image%2020260829203609.png)
+![](_adjuntos/Pasted%20image%2020260829203609.png)
 
 ---
 
@@ -40,7 +40,7 @@ ffuf -u http://172.17.0.2/FUZZ -w /usr/share/wordlists/dirb/common.txt -e .php,.
 Fuga de información combinada con el uso de credenciales débiles. La inspección del archivo `/secret.php` reveló el mensaje "Hola Mario, esta web no se puede hackear", lo que nos proporcionó el nombre de usuario válido `mario` para intentar acceder al sistema por el puerto 22.
 
 
-  ![](DockerLabs/_adjuntos/Pasted%20image%2020260829203821.png)
+  ![](_adjuntos/Pasted%20image%2020260829203821.png)
 ### Ejecución del Exploit  
 Con el usuario válido identificado, procedimos a realizar un ataque de fuerza bruta contra el servicio SSH utilizando la herramienta `hydra` y el diccionario estándar `rockyou.txt`.
 
@@ -49,7 +49,7 @@ hydra -l mario -P /usr/share/wordlists/rockyou.txt ssh://172.17.0.2
 ```  
   
   Se obtuvo con éxito la contraseña: `chocolate`.
-  ![](DockerLabs/_adjuntos/Pasted%20image%2020260829203929.png)
+  ![](_adjuntos/Pasted%20image%2020260829203929.png)
 
 ---
 ## 4. Escalada de Privilegios  
@@ -60,13 +60,13 @@ sudo -l
 ```  
   
   El resultado indicó que el usuario mario tiene permisos para ejecutar el binario /usr/bin/vim como cualquier usuario (ALL) sin necesidad de proporcionar contraseña de administrador.
-  ![](DockerLabs/_adjuntos/Pasted%20image%2020260830130958.png)
+  ![](_adjuntos/Pasted%20image%2020260830130958.png)
   
   ---
 ### Obtención de Root  
 Para elevar privilegios, abusamos de los permisos excesivos sobre vim. Consultando la documentación de GTFOBins, utilizamos el parámetro de ejecución automática de comandos internos de Vim para lanzar una Shell interactiva (sh) a través del editor ejecutado como administrador.
 
-![](DockerLabs/_adjuntos/Pasted%20image%2020260830130822.png)
+![](_adjuntos/Pasted%20image%2020260830130822.png)
 
 ```bash
 sudo vim -c ':!sh'
