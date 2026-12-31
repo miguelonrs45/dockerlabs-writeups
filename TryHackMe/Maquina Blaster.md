@@ -215,8 +215,3 @@ run persistence -X
 
 - **Detección (*Blue Team*) de la fase C2:** el payload de Meterpreter de serie y la entrega con PowerShell son **ruidosos** y detectables. Un defensor con AV/EDR actualizado debería alertar sobre: ejecución de `powershell.exe` con `-enc`/`-w hidden` (inspeccionable por AMSI, dado que Base64 no es cifrado), **conexiones HTTP salientes anómalas** a una IP externa en puertos `8080`/`4444`, la creación de una **clave de registro `Run`** nueva (persistencia) y procesos lanzados desde `%TEMP%`. Que el ataque funcione aquí se debe a que el laboratorio tiene las defensas rebajadas.
 
----
-
-## Anexo: Nota sobre la madurez del C2
-
-La técnica de post-explotación de esta sala es didáctica pero **básica**: sirve para entender el flujo C2 (entrega fileless, beacon reverso, persistencia en boot), no como operación sigilosa. En un entorno real con EDR, tanto la firma del payload como los artefactos de persistencia se detectan de inmediato, motivo por el que se desaconseja Metasploit "a pelo" fuera de laboratorio. Los frameworks de C2 maduros reducen esa huella en tres planos —estático (payloads compilados únicos), en memoria (ejecución fileless, *sleep masking*) y de comportamiento/red (tráfico cifrado que imita HTTPS legítimo)—, pero la evasión nunca es invisibilidad: todo implante deja telemetría que el análisis defensivo puede correlacionar.
