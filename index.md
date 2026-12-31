@@ -14,3 +14,4 @@ Repositorio de resoluciones técnicas y documentación de auditorías sobre labo
 
 * [Blue](./TryHackMe/Maquina%20Blue.md)
 * [Ice](./TryHackMe/Maquina%20ICE.md)
+* [Blaster](./TryHackMe/Maquina%20Blaster.md)
